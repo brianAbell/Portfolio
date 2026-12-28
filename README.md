@@ -4,7 +4,7 @@ The code for [brianbe11.com](https://www.brianbe11.com/).
 
 The page tells my story with thousands of dots that rearrange into a new picture for each chapter as you scroll. My name is made of one dot for every day since I started computer science at Virginia Tech in 2019.
 
-I built it with Claude, Anthropic's AI. I chose the design and content and tested it as it took shape, and Claude wrote the code.
+I use to write my websites by hand but then... Anthropic's Opus 5.6 model came out which changed the game. I chose the design and content and tested it as it took shape, and I allowed Claude to write the code.
 
 ## What's here
 
