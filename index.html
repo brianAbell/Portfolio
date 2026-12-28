@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brian Bell, software engineer</title>
+<link rel="canonical" href="https://www.brianbe11.com/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.brianbe11.com/">
+<meta property="og:title" content="Brian Bell, software engineer">
+<meta property="og:description" content="Brian Bell is a software engineer in Richmond, Virginia, working in Java, Spring Boot, Angular, AWS and AI tooling.">
+<meta property="og:image" content="https://www.brianbe11.com/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Brian Bell is a software engineer in Richmond, Virginia, working in Java, Spring Boot, Angular, AWS and AI tooling.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light;--ink:#111216;--soft:#5a5d66;--paper:#fff;--mist:#f1efed;--coral:#ff4f38;--coral-text:#c62c17;--line:#d8d5d1;--sans:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul{margin:0}
+h2{font-weight:800;font-size:clamp(36px,5.6vw,76px);line-height:1;letter-spacing:-.035em;text-wrap:balance}
+h3{font-weight:800;font-size:clamp(23px,2.3vw,30px);line-height:1.12;letter-spacing:-.02em}
+a{color:inherit;text-underline-offset:.2em}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #2f7bff;outline-offset:3px}
+.wrap{max-width:1200px;margin-inline:auto;padding-inline:clamp(20px,5vw,56px)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-80px;z-index:20;background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px}
+.skip:focus{top:12px}
+
+/* top bar */
+.bar{position:fixed;inset:0 0 auto;z-index:10;color:var(--ink);background:rgb(255 255 255/.78);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.bar.dark{color:#fff;background:rgb(17 18 22/.72)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.bar a{text-decoration:none;line-height:44px;font-weight:600;font-size:16px}
+.bar nav{display:flex;gap:clamp(14px,2.4vw,30px)}
+.bar nav a{font-weight:500}
+.bar a:hover{text-decoration:underline}
+
+/* the story */
+.stage{position:relative;overflow:hidden;background:var(--paper)}
+.step{max-width:1200px;margin:auto;padding:12vh clamp(20px,5vw,56px)}
+.step .when{font-weight:600;color:var(--soft);margin-bottom:14px}
+.step .line,.step p:last-child{margin-top:20px;max-width:31em;font-size:clamp(17px,1.5vw,20px)}
+#dots{display:none}
+.rail{display:none}
+html:not(.demos) :is(#try,.panes,#ai .lead,#ai .panes+.note){display:none} /* demos need their script */
+.js .story{height:920vh}
+.js .stage{position:sticky;top:0;height:100vh;height:100svh}
+.js #dots{display:block;position:absolute;inset:0;width:100%;height:100%}
+.js .step{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0;pointer-events:none;padding-block:70px 90px}
+.js .step>*,.js .step p:last-child{max-width:min(470px,38vw)}
+.js .step h2{font-size:clamp(34px,4.5vw,66px)}
+.js .step.on{pointer-events:auto}
+.cap{display:none}
+.js .step .cap{display:block;position:absolute;left:0;margin:0;font-size:15px;line-height:1.35;color:var(--soft);text-align:center;text-wrap:balance}
+.js .step:first-child{opacity:1;align-items:center;justify-content:flex-end;text-align:center;padding-bottom:clamp(96px,15vh,150px)}
+.js .step:first-child>*,.js .step:first-child p:last-child{max-width:33em}
+.js .step:first-child .line+p{margin-top:10px}
+.step:first-child p{text-wrap:balance}
+.js .step:first-child h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.step:first-child .role{font-weight:800;font-size:clamp(25px,3.4vw,44px);line-height:1.08;letter-spacing:-.025em}
+.js .rail{display:flex;position:absolute;left:0;right:0;bottom:max(12px,env(safe-area-inset-bottom));max-width:1200px;margin:auto;padding-inline:clamp(12px,5vw,56px)}
+.rail::before{content:"";position:absolute;left:clamp(12px,5vw,56px);right:clamp(12px,5vw,56px);top:12px;height:3px;border-radius:2px;background:currentColor;opacity:.16}
+.rail i{position:absolute;left:clamp(12px,5vw,56px);right:clamp(12px,5vw,56px);top:12px;height:3px;border-radius:2px;background:var(--coral);transform-origin:left;transform:scaleX(0)}
+.rail button{position:relative;flex:1;height:48px;padding:22px 0 0;border:0;background:none;font-size:14px;font-weight:500;line-height:1.2;text-align:left;white-space:nowrap}
+.rail button::before{content:"";position:absolute;left:0;top:7px;width:13px;height:13px;border-radius:50%;background:var(--coral);transform:scale(.55)}
+.rail button[aria-current]::before{transform:none}
+.rail button[aria-current]{font-weight:800}
+@media(max-width:800px){
+ .js .step{justify-content:flex-end;padding-bottom:92px}
+ .js .step>*,.js .step p:last-child{max-width:34em}
+ .js .step h2{font-size:clamp(31px,8.6vw,46px)}
+ .js .step .line,.js .step p:last-child{margin-top:12px}
+ .js .step .when{margin-bottom:8px;font-size:16px}
+ .js .step p.long:last-child{font-size:16px;line-height:1.42}
+ .js .step .cap{font-size:clamp(12.5px,3.6vw,14px)}
+}
+@media(max-width:800px) and (max-height:600px){.js .step p.long:last-child{font-size:15px;line-height:1.36;margin-top:8px}}
+@media(max-width:800px) and (max-height:600px){.js .step:first-child{padding-bottom:72px}.js .step:first-child .role{font-size:21px}.js .step:first-child .line,.js .step:first-child p:last-child{font-size:14.5px;line-height:1.36;margin-top:8px}}
+@media(max-width:340px){.js .step .when{font-size:14px}.js .step h2{font-size:27px}}
+@media(max-width:900px){.rail button span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media(min-width:801px) and (max-height:560px){.js .step{padding-block:56px 60px}.js .step h2{font-size:30px}.js .step .line,.js .step p:last-child{font-size:16px;margin-top:10px;line-height:1.42}.js .step .when{margin-bottom:6px;font-size:15px}.js .step:first-child{padding-bottom:64px}.step:first-child .role{font-size:24px}}
+
+/* sections */
+section.band{padding-block:clamp(84px,12vw,170px)}
+.night{background:var(--ink);color:#fff}
+.lead{font-size:clamp(19px,1.9vw,24px);line-height:1.42;max-width:34em;margin-top:24px}
+.panes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));margin-top:clamp(36px,5vw,64px);border-radius:26px;overflow:hidden;background:#1d1f26}
+.panes>div{padding:clamp(18px,2.4vw,30px);display:flex;flex-direction:column}
+.panes>div+div{background:var(--coral);color:var(--ink)}
+.panes label,.panes strong{font-weight:600;margin-bottom:12px}
+textarea,pre{font:400 16px/1.55 var(--mono);margin:0;width:100%;flex:1}
+textarea{min-height:470px;border:0;background:transparent;color:#fff;resize:vertical;padding:0;white-space:pre;overflow:auto}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
+.note{font-size:15px;color:var(--soft);margin-top:16px}
+.night .note{color:#b4b7c0}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:clamp(28px,4vw,64px);margin-top:clamp(48px,6vw,84px)}
+.pair p{margin-top:12px;font-size:19px}
+.demo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(400px,100%),1fr));gap:clamp(28px,6vw,96px);align-items:center;margin-top:clamp(64px,9vw,130px)}
+.demo p{margin-top:14px}
+.device{background:var(--mist);border-radius:28px;padding:clamp(18px,2.6vw,34px)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 128px 44px;gap:8px;align-items:center;padding-block:4px;border-top:1px solid var(--line)}
+.sum{display:flex;justify-content:space-between;padding-block:12px;font-weight:800;font-variant-numeric:tabular-nums}
+.row input{height:44px;width:100%;border:1px solid #8b8883;border-radius:12px;background:#fff;text-align:right;padding-inline:12px;font-weight:600;font-variant-numeric:tabular-nums}
+.x{width:44px;height:44px;border:0;background:none;font-size:22px;border-radius:12px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.pill{min-height:46px;padding:0 22px;border-radius:23px;border:0;background:var(--ink);color:#fff;font-weight:600;display:inline-flex;align-items:center;text-decoration:none}
+.pill.quiet{background:#fff;color:var(--ink)}
+.pill:hover{background:#33353d}.pill.quiet:hover{background:#e3e0dc}
+.answer{margin-top:16px;border-radius:18px;padding:16px 20px;color:#fff;background:var(--coral-text);min-height:106px}
+.answer.ok{background:var(--ink)}
+.answer b{display:block;font-size:22px;line-height:1.25}
+.toggle{display:flex;background:#fff;border-radius:25px;padding:4px}
+.toggle button{flex:1;min-height:44px;border:0;border-radius:22px;background:none;font-weight:600}
+.toggle [aria-pressed=true]{background:var(--ink);color:#fff}
+.run{background:#fff;border-radius:18px;padding:20px;margin:0 0 14px;font:400 16px/1.6 var(--mono);white-space:pre-line;min-height:150px}
+.demo .run{margin-top:0}#sNext{margin-top:10px}[disabled]{opacity:.45;cursor:default}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(400px,100%),1fr));gap:clamp(40px,5vw,72px) clamp(28px,4vw,64px);margin-top:clamp(44px,6vw,84px)}
+.facts b{display:block;font-weight:800;font-size:clamp(60px,8vw,112px);line-height:.92;letter-spacing:-.05em;color:#d9381f}
+.facts b.word{font-size:clamp(50px,5.6vw,78px);line-height:1.32}
+.facts p{margin-top:14px;max-width:24em}
+.mist{background:var(--mist)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(400px,100%),1fr));gap:clamp(44px,6vw,96px)}
+.list{list-style:none;padding:0;margin-top:28px}
+.list li{padding-block:18px;border-top:1px solid #c9c5c0}
+.list strong{display:block;font-size:20px;line-height:1.3}
+.list span{color:var(--soft)}
+footer{background:var(--coral);color:var(--ink)}
+footer .btns{margin-top:32px}
+footer p{margin-top:22px;font-size:20px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.pill,.toggle button,.answer{transition:background-color .25s}.rail button::before{transition:transform .25s}}
+</style>
+</head>
+<body>
+<a class="skip" href="#ai">Skip the story</a>
+<header class="bar" id="bar"><div class="wrap"><a href="#top">Brian Bell</a><nav aria-label="Main"><a href="#ai">AI tools</a><a href="#try">Demos</a><a href="#contact">Contact</a></nav></div></header>
+
+<main>
+<div class="story" id="top">
+ <div class="stage" id="stage">
+  <canvas id="dots" aria-hidden="true"></canvas>
+  <div id="steps">
+  <article class="step"><h1>Brian Bell</h1><p class="role">Software engineer. Java, Spring Boot and AI tooling.</p><p class="line">I’ve spent three years building and supporting insurance software, from 100+ legacy applications to brand-new ones. I also built an AI tool that three production teams used, and presented it all the way up to the CTO.</p><p>My name is made of <span id="days"></span>dots, one for every day since I started computer science at Virginia Tech in 2019. It gains a new one every day.</p></article>
+  <article class="step"><p class="when">Virginia Tech, 2019 to 2023</p><h2>Two degrees and one big question</h2><p class="cap">Each cluster is one of the 131 people in my research.</p><p>I earned a BS and an MS in computer science. My research asked 131 candidates how they prepare for technical interviews. <a href="https://arxiv.org/abs/2507.02068">Read the paper</a>, which I first-authored for ACM FSE Companion ’25.</p></article>
+  <article class="step"><p class="when">Internships, 2021 and 2022</p><h2>Insurance, then NASA’s cloud</h2><p>I built and tested features for a client-facing insurance application at Berkley Alternative Markets. At Raytheon, I contributed to the team behind a NASA cloud platform that provides AWS infrastructure for its applications.</p></article>
+  <article class="step"><p class="when">Kinsale Insurance, since December 2023</p><h2>150+ tickets, from legacy to modern</h2><p class="cap">Each cluster is one ticket I completed: legacy applications on the left, new on the right.</p><p class="long">I spent my first two years at Kinsale supporting 100+ legacy applications, completing 90+ tickets as the developer. In spring 2026, I joined a team building new full-stack applications with modern Java, Spring Boot, Angular and Claude Code. I set up a new Angular app and have completed 50+ more tickets across the new applications and the systems they connect to.</p></article>
+  <article class="step"><p class="when">Proving it, at Kinsale</p><h2>I go looking for what needs fixing</h2><p class="cap">Each block is one of the 298 test runs I studied.</p><p class="long">I analyzed 298 test runs and 12 months of merge history across three services to pinpoint recurring delivery delays, then recommended fixes. I also worked through a security scan, picked out the fixes we could safely make right away, and shipped them to production. And I turned a complex design into an interactive visual guide my team now uses.</p></article>
+  <article class="step"><p class="when">Building it, at Kinsale</p><h2>One new API, five types of transactions</h2><p class="cap">Five types of transactions on the left, one system handling them all on the right.</p><p class="long">On a major project spanning three services, I built a new API that supports five types of policy transactions. I wrote its automated tests, and checked 14,095 test requests to confirm that a major update changed only what it should.</p></article>
+  <article class="step"><p class="when">Raising the bar, at Kinsale</p><h2>I find the real cause, not the easy answer</h2><p class="long">When a release is blocked, I trace the cause instead of guessing. More than once, I’ve shown that the problem was outside our code, so the team could keep moving. I’ve also held back my own changes after spotting an edge case they didn’t handle, because I’d rather fix a mistake than ship it.</p></article>
+  <article class="step"><p class="when">Finding it, and teaching others</p><h2>I saw AI get old code wrong, so I started a fix</h2><p class="cap">Three guides, one for each team that used my tool.</p><p class="long">Claude Code was giving confident but wrong answers about our legacy applications, because code doesn’t say which of its quirks are deliberate. I built a proof-of-concept tool that reads an application and writes down what both the AI and a new engineer need to know. I presented it up through leadership to the CTO, and three production teams used it.</p></article>
+  </div>
+  <nav class="rail" id="rail" aria-label="Story chapters"><i></i></nav>
+ </div>
+</div>
+
+<section class="band night" id="ai"><div class="wrap">
+ <h2>Give an AI the right context, and it gets useful</h2>
+ <p class="lead">Here’s the idea in miniature. Edit the Java class, and its context file rewrites itself.</p>
+ <div class="panes"><div><label for="code">Your Java class</label><textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></div><div><strong>context.md</strong><pre id="ctx"></pre></div></div>
+ <p class="note">Made-up code. This small parser runs in your browser with no AI model, and it isn’t the tool I built at work.</p>
+ <p style="margin-top:20px;max-width:62ch">At work, a parser gathered the facts, the AI handled the judgment calls, and a re-run didn’t erase what had already been written.</p>
+ <div class="pair"><div><h3>Teaching teams to use Claude Code</h3><p>I led onboarding sessions and office hours, and built a reusable prompt that fills a product owner’s story tracker from live Jira data, replacing manual entry.</p></div><div><h3>A go-to developer for help</h3><p>Over three years, I’ve onboarded and mentored new teammates, led knowledge transfers, reviewed code across multiple applications, and shared tech lead duties during senior staff absences.</p></div></div>
+</div></section>
+
+<section class="band" id="try"><div class="wrap">
+ <h2>Two small problems. Your turn.</h2>
+ <div class="demo"><div><h3>Is it the code, or everything around it?</h3><p>A failed test doesn’t always mean broken code. Read each run and decide what caused it.</p><p class="note">Six made-up runs.</p></div>
+  <div class="device" id="sorter"><div class="sum" style="padding-top:0"><span id="sAt"></span><span id="sScore"></span></div><p class="run" id="sRun" tabindex="-1"></p><div class="toggle" id="sPick" style="gap:4px"><button type="button" data-a="code">The code</button><button type="button" data-a="env">The environment</button></div><div class="answer ok" id="sSay" role="status"><b></b><span></span></div><div class="btns"><button type="button" class="pill quiet" id="sNext">Next run</button></div></div></div>
+ <div class="demo"><div><h3>Make the numbers add up</h3><p>A good API turns away a request that doesn’t add up, and says why. This library order is 50 books short. Can you get it accepted?</p><p class="note">Made-up data and rules, running in your browser.</p></div>
+  <div class="device"><div class="sum"><span>Books ordered</span><span>1,200</span></div><div id="rows"></div><div class="sum" style="border-top:2px solid var(--ink)"><span>Assigned</span><span id="total"></span></div><div class="btns"><button class="pill quiet" id="add" type="button">Add branch</button><button class="pill quiet" id="split" type="button">Split evenly</button></div><div class="answer" id="answer" role="status"><b></b><span></span></div></div></div>
+</div></section>
+
+<section class="band mist"><div class="wrap">
+ <h2>More from the job</h2>
+ <div class="facts">
+  <div><b>8 to 17</b><p>Upgraded multiple Java applications, several of them legacy, and moved them to Spring 6. A heavily used one needed much of its data access layer refactored.</p></div>
+  <div><b>70+</b><p>Colleagues at my presentation on a Spring upgrade.</p></div>
+  <div><b>80%</b><p>Unit test coverage on multiple services, including one that started at 2.2%. Over three years, I’ve expanded unit and automated API tests across multiple applications. More recently, I direct Claude Code to generate test cases that save the team time.</p></div>
+  <div><b class="word">Chrome</b><p>Traced an intermittent drag-and-drop failure to a suspected Chrome defect, reported it to Google’s Chromium team, and shipped a fallback that resolved it for users.</p></div>
+ </div>
+</div></section>
+
+<section class="band"><div class="wrap cols">
+ <div><h2>Experience</h2><ul class="list"><li><strong>Kinsale Insurance</strong>Software Engineer (Full-Stack), Richmond, VA<br><span>Dec. 2023 to present</span></li><li><strong>Raytheon Intelligence &amp; Space (NASA)</strong>Software Engineering Intern, Greenbelt, MD (hybrid)<br><span>May 2022 to Aug. 2022</span></li><li><strong>Berkley Alternative Markets</strong>Software Engineering Intern, remote<br><span>May 2021 to Aug. 2021</span></li><li><strong>Virginia Tech</strong>MS in Computer Science (accelerated)<br><span>Aug. 2022 to May 2023</span></li><li><strong>Virginia Tech</strong>BS in Computer Science<br><span>Aug. 2019 to May 2022</span></li></ul></div>
+ <div><h2>Toolkit</h2><ul class="list"><li><strong>Back end</strong>Java, Spring Boot, Spring Framework, Hibernate, Kafka, REST APIs, OpenAPI, SQL, PostgreSQL</li><li><strong>Front end</strong>Angular, AngularJS, JavaScript, TypeScript</li><li><strong>Cloud</strong>AWS Certified Solutions Architect Associate and Cloud Practitioner, Docker, CI/CD, Bash</li><li><strong>Testing and AI</strong>JUnit, REST Assured, SonarQube, Mend, Claude Code</li></ul></div>
+</div></section>
+</main>
+
+<footer class="band" id="contact" style="padding-block:clamp(84px,11vw,150px)"><div class="wrap"><h2>Let’s build something that holds up.</h2><p>I’m in Richmond, Virginia. Email is the best way to reach me.</p><div class="btns"><a class="pill" href="mailto:bbell.semm@gmail.com">bbell.semm@gmail.com</a><a class="pill quiet" href="https://www.linkedin.com/in/brianbe11/">LinkedIn</a></div></div></footer>
+
+<script src="story.js"></script>
+<script src="demos.js"></script>
+</body>
+</html>
